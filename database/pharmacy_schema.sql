@@ -1,0 +1,131 @@
+-- MediStock Pharmacy Management System Database Schema
+-- Database: `pharmacy`
+
+CREATE DATABASE IF NOT EXISTS `pharmacy` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `pharmacy`;
+
+-- 1. Table: store_details
+CREATE TABLE IF NOT EXISTS `store_details` (
+  `PHARMACY_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `PHARMACY_NAME` varchar(50) NOT NULL,
+  `ADDRESS` varchar(200) NOT NULL,
+  PRIMARY KEY (`PHARMACY_ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2. Table: admin_credentials
+CREATE TABLE IF NOT EXISTS `admin_credentials` (
+  `user_id` int(11) NOT NULL AUTO_INCREMENT,
+  `USERNAME` varchar(50) NOT NULL,
+  `PASSWORD` varchar(50) NOT NULL,
+  `IS_LOGGED_IN` enum('true','false') NOT NULL DEFAULT 'false',
+  `EMAIL` varchar(30) NOT NULL,
+  `CONTACT_NUMBER` bigint(15) NOT NULL,
+  `PHARMACY_ID` int(11) DEFAULT NULL,
+  `FULLNAME` varchar(40) DEFAULT NULL,
+  `ROLE` varchar(20) DEFAULT NULL,
+  `AADHAR` bigint(12) DEFAULT NULL,
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `USERNAME` (`USERNAME`),
+  UNIQUE KEY `EMAIL` (`EMAIL`),
+  UNIQUE KEY `CONTACT_NUMBER` (`CONTACT_NUMBER`),
+  UNIQUE KEY `AADHAR` (`AADHAR`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 3. Table: customers
+CREATE TABLE IF NOT EXISTS `customers` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(20) NOT NULL,
+  `CONTACT_NUMBER` varchar(10) NOT NULL,
+  `ADDRESS` varchar(100) NOT NULL,
+  `DOCTOR_NAME` varchar(20) NOT NULL,
+  `DOCTOR_ADDRESS` varchar(100) NOT NULL,
+  `PHARMA_ID` int(11) DEFAULT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 4. Table: suppliers
+CREATE TABLE IF NOT EXISTS `suppliers` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(100) NOT NULL,
+  `EMAIL` varchar(100) NOT NULL,
+  `CONTACT_NUMBER` varchar(10) NOT NULL,
+  `ADDRESS` varchar(100) NOT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 5. Table: medicines
+CREATE TABLE IF NOT EXISTS `medicines` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(100) NOT NULL,
+  `PACKING` varchar(20) NOT NULL,
+  `GENERIC_NAME` varchar(100) NOT NULL,
+  `MRP` double DEFAULT NULL,
+  `SUPPLIER_NAME` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 6. Table: medicines_stock
+CREATE TABLE IF NOT EXISTS `medicines_stock` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(100) NOT NULL,
+  `BATCH_ID` varchar(20) NOT NULL,
+  `EXPIRY_DATE` varchar(10) NOT NULL,
+  `QUANTITY` int(11) NOT NULL,
+  `RATE` double NOT NULL,
+  `PACKING` varchar(20) DEFAULT NULL,
+  `STOREID` int(11) DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `BATCH_ID` (`BATCH_ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 7. Table: invoices
+CREATE TABLE IF NOT EXISTS `invoices` (
+  `INVOICE_ID` int(11) NOT NULL AUTO_INCREMENT,
+  `NET_TOTAL` double NOT NULL DEFAULT 0,
+  `INVOICE_DATE` date NOT NULL DEFAULT current_timestamp(),
+  `CUSTOMER_ID` int(11) NOT NULL,
+  `TOTAL_AMOUNT` double NOT NULL,
+  `TOTAL_DISCOUNT` double NOT NULL,
+  `STORE_ID` int(11) DEFAULT NULL,
+  PRIMARY KEY (`INVOICE_ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 8. Table: sales
+CREATE TABLE IF NOT EXISTS `sales` (
+  `INVOICE_NUMBER` int(11) NOT NULL,
+  `CUSTOMER_ID` int(11) NOT NULL,
+  `MEDICINE_NAME` varchar(50) NOT NULL,
+  `BATCH_ID` varchar(20) NOT NULL,
+  `EXPIRY_DATE` varchar(10) NOT NULL,
+  `QUANTITY` int(11) NOT NULL,
+  `MRP` double NOT NULL,
+  `DISCOUNT` double NOT NULL,
+  `TOTAL` double NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 9. Table: purchases
+CREATE TABLE IF NOT EXISTS `purchases` (
+  `SUPPLIER_NAME` varchar(100) NOT NULL,
+  `INVOICE_NUMBER` int(11) NOT NULL,
+  `VOUCHER_NUMBER` int(11) NOT NULL AUTO_INCREMENT,
+  `PURCHASE_DATE` varchar(10) NOT NULL,
+  `TOTAL_AMOUNT` double NOT NULL,
+  `PAYMENT_STATUS` varchar(20) NOT NULL,
+  `STORE_ID` int(10) DEFAULT NULL,
+  PRIMARY KEY (`VOUCHER_NUMBER`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 10. Table: registration_forms
+CREATE TABLE IF NOT EXISTS `registration_forms` (
+  `sn` int(11) NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(40) NOT NULL,
+  `EMAIL` varchar(50) NOT NULL,
+  `PHONE` bigint(10) NOT NULL,
+  `PNAME` varchar(50) NOT NULL,
+  `PADDRESS` varchar(200) NOT NULL,
+  `AADHAR` bigint(12) NOT NULL,
+  PRIMARY KEY (`sn`),
+  UNIQUE KEY `EMAIL` (`EMAIL`),
+  UNIQUE KEY `PHONE` (`PHONE`),
+  UNIQUE KEY `AADHAR` (`AADHAR`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

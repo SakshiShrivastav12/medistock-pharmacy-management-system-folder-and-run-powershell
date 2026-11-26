@@ -1,0 +1,12 @@
+# System & Server Stack Requirements (MediStock - PHP/MySQL Web Application)
+XAMPP >= 8.0 (Apache HTTP Server + MariaDB / MySQL)
+PHP >= 7.4 (with mysqli extension enabled)
+MySQL / MariaDB >= 10.4
+
+# Frontend Libraries (Included via CDN / Local Assets)
+Bootstrap >= 4.0
+jQuery >= 3.5
+Font Awesome >= 4.7 / 5.3
+
+# Supported Browsers
+Google Chrome / Microsoft Edge / Mozilla Firefox

@@ -1,0 +1,12 @@
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# MS Word Temporary Lock Files
+~$*.docx
+
+# Local Environment / Logs
+*.log
+.env
