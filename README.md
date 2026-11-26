@@ -1,6 +1,6 @@
 # MediStock — Pharmacy Inventory & Billing Management System
 
-![PHP](https://shields.io)
+![PHP](https://shields.io)(https://php.org)
 ![MySQL](https://shields.io)
 ![JavaScript](https://shields.io)
 ![Bootstrap](https://shields.io)
