@@ -1,68 +1,76 @@
 # MediStock — Pharmacy Inventory & Billing Management System
 
-![PHP](https://shields.io)
-![MySQL](https://shields.io)
-![JavaScript](https://shields.io)
-![Bootstrap](https://shields.io)
-![License: MIT](https://shields.io)
+MediStock is a web-based inventory and billing application built for small-to-medium retail pharmacies. It was developed as a final-year B.Tech (Computer Science & Engineering) capstone project at Compucom Institute of Technology & Management, Jaipur.
 
-## 📌 Project Overview
-**MediStock** is a full-stack web-based Pharmacy Inventory and Billing Management System designed to replace manual paper record-keeping in local medical stores. Developed as a final-year B.Tech (Computer Science & Engineering) capstone project at **Compucom Institute of Technology & Management, Jaipur**, the platform streamlines real-time batch-level stock tracking, expiry alerts, role-based staff access, automated customer invoicing, and financial reporting.
+The system replaces manual ledger tracking with a relational database workflow, focusing on batch-level stock control, First-Expired, First-Out (FEFO) dispensing, and sales reporting.
 
 ---
 
-## ✨ Key Features
+## What the System Does
 
-### 🔐 Role-Based Access Control (RBAC)
-MediStock enforces three distinct user privilege levels:
-* **Owner (Admin):** Complete system control—manage employees and managers, monitor daily sales/purchase metrics, manage stock, suppliers, customers, and billing.
-* **Manager:** Full operational access to medicine stock, purchases, suppliers, customers, invoices, and financial reports (restricted from employee management).
-* **Employee:** Point-of-sale access to create customer invoices, add/search customers, and check medicine availability.
+### 1. Batch-Level Inventory & FEFO Dispensing
+* Tracks stock at the individual batch level rather than generic item counts.
+* Invoicing logic prioritizes batches nearing expiration first (FEFO) and prevents staff from billing expired or zero-stock batches.
+* Flags low-stock and expiring inventory directly on the main dashboard.
 
-### ⚙️ Core Modules
-* **Smart Dashboard:** Live counters for Total Customers, Suppliers, Medicines, Out-of-Stock items, Expired batches, Total Invoices, and Today's Sales vs. Purchase summary.
-* **Automated Invoicing & FEFO Dispensing:** Auto-fills batch ID, available quantity, expiry date, and MRP using **First-Expired, First-Out (FEFO)** logic; blocks expired or out-of-stock items; calculates discounts and net totals; and generates printable PDF receipts.
-* **Batch-Level Stock & Expiry Tracking:** Monitors real-time inventory (`medicines_stock`) with one-click filtering for **Out of Stock** and **Expired** medicines.
-* **Purchase & Supplier Management:** Tracks supplier vouchers, payment status (`PAID` / `DUE`), and automatically increments inventory stock upon purchase entry.
-* **Date-Range Reporting:** Generates printable Sales and Purchase reports filtered by custom start and end dates.
+### 2. Billing & Receipts
+* Generates customer invoices with automated batch selection, item pricing, applicable discounts, and net totals.
+* Exports printable customer receipts formatted for point-of-sale printers.
+
+### 3. Purchases & Supplier Records
+* Records incoming wholesale inventory shipments and maps purchases directly to supplier accounts.
+* Automatically increments stock quantities upon entry and tracks pending payment dues.
+
+### 4. Basic Access Levels
+* **Owner/Admin:** Full access to staff accounts, financial summaries, supplier records, and inventory adjustments.
+* **Manager:** Day-to-day operations—stock entry, purchases, invoicing, and reports.
+* **Staff/Cashier:** Point-of-sale transactions and customer search only.
+
+### 5. Sales & Purchase Reporting
+* Summarizes sales totals and purchase expenses across user-selected date ranges.
 
 ---
 
-## 🖼️ Application Screenshots
+## Database Architecture
 
-| Login & Authentication | Admin Dashboard |
+The application runs on a 10-table normalized relational schema (`pharmacy`) in MySQL/MariaDB:
+
+* **Store & Users:** `store_details`, `admin_credentials`, `registration_forms`
+* **Parties:** `customers`, `suppliers`
+* **Stock & Catalog:** `medicines` (catalog metadata), `medicines_stock` (batch ID, stock count, expiry date, purchase cost, MRP)
+* **Transactions:** `purchases`, `invoices`, `sales`
+
+Database setup and table details are available in:
+* `database/pharmacy_schema.sql` — Schema definition and table constraints.
+* `database/schema_overview.md` — Entity-relationship breakdown.
+
+---
+
+## Screenshots
+
+| Login | Admin Dashboard |
 | :---: | :---: |
 | ![Login Screen](screenshots/01_login.png) | ![Dashboard](screenshots/02_dashboard.png) |
 
-| New Invoice & Stock Validation | Printable Customer Receipt |
+| Invoicing (FEFO Batch Selection) | Printable Customer Receipt |
 | :---: | :---: |
 | ![New Invoice](screenshots/03_new_invoice.png) | ![Invoice Print](screenshots/04_invoice_print.png) |
 
-| Medicine Stock & Expiry Alerts | Date-Filtered Sales Report |
+| Stock & Expiry Alerts | Date-Filtered Sales Report |
 | :---: | :---: |
 | ![Manage Stock](screenshots/05_manage_stock.png) | ![Sales Report](screenshots/06_sales_report.png) |
 
 ---
 
-## 🗄️ Database Architecture
-MediStock uses a normalized 10-table relational database (`pharmacy`) in **MySQL / MariaDB** with multi-store data isolation (`PHARMACY_ID` / `STORE_ID`):
-
-* **Core Entities:** `store_details`, `admin_credentials`, `customers`, `suppliers`, `registration_forms`
-* **Inventory & Transactions:** `medicines`, `medicines_stock`, `purchases`, `invoices`, `sales`
-
-👉 See [`database/pharmacy_schema.sql`](database/pharmacy_schema.sql) for the complete SQL setup script and [`database/schema_overview.md`](database/schema_overview.md) for table relationships.
-
----
-
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 medistock-pharmacy-management-system/
 ├── database/
-│   ├── pharmacy_schema.sql           # Complete MySQL/MariaDB CREATE TABLE script
-│   └── schema_overview.md            # Relational database documentation
+│   ├── pharmacy_schema.sql           # MySQL table creation and constraints
+│   └── schema_overview.md            # Schema and relationship documentation
 ├── docs/
-│   └── Medistock_Project_Report.docx # Complete B.Tech final-year project report
+│   └── Medistock_Project_Report.docx # B.Tech capstone report
 ├── screenshots/
 │   ├── 01_login.png
 │   ├── 02_dashboard.png
@@ -70,7 +78,7 @@ medistock-pharmacy-management-system/
 │   ├── 04_invoice_print.png
 │   ├── 05_manage_stock.png
 │   └── 06_sales_report.png
-├── src/                              # Core PHP, HTML, and JavaScript source files
+├── src/
 │   ├── css/
 │   ├── js/
 │   │   ├── add_new_invoice.js
@@ -86,49 +94,7 @@ medistock-pharmacy-management-system/
 │   │   └── sidenav.html
 │   ├── home.php
 │   ├── login.php
-│   ├── new_invoice.php
+│   └── new_invoice.php
 ├── .gitignore
 ├── LICENSE
-├── README.md
-└── requirements.txt
-```
-
----
-
-## 🛠️ Tech Stack
-* **Frontend:** HTML5, CSS3, Bootstrap 4, JavaScript (AJAX / `XMLHttpRequest`), jQuery, Font Awesome
-* **Backend:** Core PHP (`mysqli`)
-* **Database:** MySQL / MariaDB
-* **Local Server Stack:** XAMPP (Apache HTTP Server + MariaDB)
-
----
-
-## 🚀 How to Run Locally (XAMPP)
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com
-   ```
-2. **Start XAMPP Services:**
-   * Open the **XAMPP Control Panel** and start **Apache** and **MySQL**.
-3. **Import the Database:**
-   * Open `http://localhost/phpmyadmin` in your browser.
-   * Click **Import**, select [`database/pharmacy_schema.sql`](database/pharmacy_schema.sql), and click **Go** to create the `pharmacy` database.
-4. **Deploy Source Files:**
-   * Copy the contents of `src/` into `C:\xampp\htdocs\MediStock\`.
-5. **Launch the Application:**
-   * Open `http://localhost/MediStock/login.php` in your browser.
-
----
-
-## 👥 Project Team & Guidance
-* **Sakshi Sanjay Shrivastav**
-* **Vipin Kumar Meena**
-* **Shashi Prakash Singh**
-* **Faculty Mentor:** Dr. Ashwani Kumar | **Project Coordinator:** Mr. Gaurav Kumar  
-* **Institution:** Compucom Institute of Technology & Management, Jaipur (Department of Computer Science & Engineering)
-
----
-
-## 📄 License
-This project is licensed under the **MIT License** — see the [`LICENSE`](LICENSE) file for details.
+└── README.md
